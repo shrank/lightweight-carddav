@@ -1,0 +1,15 @@
+{
+    "name": "michael/lightweight-carddav",
+    "type": "project",
+    "description": "Minimal CardDAV server serving exactly one address book, built on sabre/dav 4.x, deployable to Plesk with vendored dependencies",
+    "require": {
+        "php": ">=8.1",
+        "sabre/dav": "^4.7"
+    },
+    "config": {
+        "platform": {
+            "php": "8.1.0"
+        },
+        "optimize-autoloader": true
+    }
+}

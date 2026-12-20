@@ -1,0 +1,3 @@
+# runtime secrets - never commit
+config.php
+.htpasswd

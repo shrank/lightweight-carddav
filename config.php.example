@@ -1,0 +1,21 @@
+<?php
+
+// lightweight-carddav configuration
+// Copy this file to config.php and fill in your values.
+
+return [
+    // MySQL connection - credentials from Plesk > Databases
+    'dsn'         => 'mysql:dbname=carddav;host=localhost;charset=utf8mb4',
+    'db_user'     => 'carddav_user',
+    'db_password' => 'CHANGE_ME',
+
+    // Public path of server.php, trailing slash required. Use the path only -
+    // sabre requires a path; absolute URLs are stripped to their path anyway.
+    'base_uri' => '/server.php/',
+
+    // MUST match: the principals table row AND the webserver username (from .htpasswd)
+    'principal_uri' => 'principals/john',
+
+    // MUST match: the addressbooks table row
+    'address_book_uri' => 'contacts',
+];

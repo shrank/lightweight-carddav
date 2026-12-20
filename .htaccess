@@ -1,0 +1,17 @@
+# lightweight-carddav - Apache directives
+# Plesk default allows these in .htaccess; if not, copy the directives
+# into Plesk > Apache & nginx Settings > Additional Apache directives.
+
+# Only server.php is web-facing; make it the directory index
+DirectoryIndex server.php
+
+# Make sure PHP sees the webserver auth credentials (needed with PHP-FPM)
+CGIPassAuth On
+
+# Client discovery: /.well-known/carddav -> server.php
+Redirect permanent /.well-known/carddav /server.php/
+
+# Deny direct access to everything that is not the server
+<FilesMatch "^(config\.php|config\.php\.example|schema\.sql|composer\.(json|lock)|\.htpasswd|\.gitignore|README\.md)$">
+    Require all denied
+</FilesMatch>
