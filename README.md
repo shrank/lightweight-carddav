@@ -72,6 +72,16 @@ Password-protect the directory — Plesk → **Password-Protected Directories** 
 htpasswd -B -c .htpasswd john
 ```
 
+> If the host serves PHP through **nginx** directly, `.htaccess` is ignored — protect the directory in Plesk → *Apache & nginx Settings* → *Additional nginx directives* instead:
+>
+> ```nginx
+> auth_basic "contacts";
+> auth_basic_user_file /var/www/vhosts/your-host/.htpasswd;
+> fastcgi_param REMOTE_USER $remote_user;
+> ```
+>
+> The `REMOTE_USER` line is what puts the authenticated user into PHP — the server only ever uses `REMOTE_USER` (adapt the `.htpasswd` path to your subscription).
+
 ### 5. Enable HTTPS
 
 Plesk → **SSL/TLS Certificates** → Let's Encrypt. Clients must use the `https://` URL.
@@ -155,7 +165,8 @@ php -l server.php       # syntax check
 
 | Symptom | Fix |
 |---|---|
-| Endless password prompt | Authorization header stripped (PHP-FPM): add `CGIPassAuth On` to Apache directives; make sure **Apache** processes PHP (`.htaccess` is ignored otherwise) |
+| 401 everywhere, response says *REMOTE_USER missing* | Directory protection not active or PHP not processed by Apache — re-check step 4 (Plesk Password-Protected Directories or nginx directives) |
+| Provider rejects `CGIPassAuth` | Remove the line — not needed: PHP never reads the Authorization header, only `REMOTE_USER` |
 | 404 on `PROPFIND` | `principal_uri` doesn't match the `principals` row, or the address book row is missing |
 | Address book empty on the phone | Wrong URL/credentials, or `principaluri` ≠ `principals/john` |
 | Client ignores `.well-known` | Use the universal URL (`…/server.php/principals/john`) |

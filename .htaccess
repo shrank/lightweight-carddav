@@ -5,8 +5,10 @@
 # Only server.php is web-facing; make it the directory index
 DirectoryIndex server.php
 
-# Make sure PHP sees the webserver auth credentials (needed with PHP-FPM)
-CGIPassAuth On
+# NOTE: no CGIPassAuth here. PHP never reads the Authorization header;
+# authentication relies solely on REMOTE_USER, which Apache sets after
+# Basic auth and forwards to PHP (mod_php and FPM alike). Some providers
+# reject CGIPassAuth - it is not needed at all.
 
 # Client discovery: /.well-known/carddav -> server.php
 Redirect permanent /.well-known/carddav /server.php/
